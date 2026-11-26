@@ -80,6 +80,12 @@ fn build_default_file_manager_launcher() {
 
 #[cfg(target_os = "windows")]
 fn launcher_target_directory(manifest_dir: &Path) -> PathBuf {
+    // Sigma Dialog Picker: allow building the launcher outside the source
+    // folder (the source folder is synced by OneDrive).
+    println!("cargo:rerun-if-env-changed=SFM_LAUNCHER_TARGET_DIR");
+    if let Some(directory) = std::env::var_os("SFM_LAUNCHER_TARGET_DIR") {
+        return PathBuf::from(directory);
+    }
     manifest_dir
         .join("target")
         .join("default-file-manager-launcher")

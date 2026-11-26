@@ -543,7 +543,10 @@ fn pick_release_installer_asset(_assets: &[Value], _portable: bool) -> Option<(S
 }
 
 fn is_managed_by_external_package_manager() -> bool {
-    std::env::var_os("SNAP").is_some()
+    // Sigma Dialog Picker is updated by rebuilding it from source, never by
+    // downloading a regular Sigma File Manager release over it.
+    crate::dialog_picker::IS_DIALOG_PICKER_BUILD
+        || std::env::var_os("SNAP").is_some()
         || std::env::var_os("FLATPAK_ID").is_some()
         || crate::windows_installation::is_windows_store_installation()
 }

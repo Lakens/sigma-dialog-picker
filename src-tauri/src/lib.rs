@@ -13,6 +13,7 @@ mod clipboard_watcher;
 mod copy_move_job;
 mod default_file_manager;
 mod delete_job;
+mod dialog_picker;
 mod dir_reader;
 mod dir_size;
 mod dir_watcher;
@@ -313,6 +314,8 @@ pub fn run() {
         .plugin(tauri_plugin_drag::init())
         .plugin(tauri_plugin_clipboard_manager::init())
         .invoke_handler(tauri::generate_handler![
+            dialog_picker::dialog_picker_get_active,
+            dialog_picker::dialog_picker_respond,
             app_dirs::get_app_dirs,
             configure_webview_hide_pdf_more_settings,
             get_launch_context,
@@ -471,6 +474,7 @@ pub fn run() {
                 if window.label() == "main" {
                     let _ = window.hide();
                     api.prevent_close();
+                    dialog_picker::handle_main_window_close(window.app_handle());
                 } else {
                     handle_auxiliary_window_close_requested(window, api);
                 }
@@ -634,6 +638,9 @@ fn setup_handler(app: &mut tauri::App) -> Result<(), Box<dyn std::error::Error>>
         default_file_manager::migrate_legacy_default_file_manager(app.handle())
     {
         eprintln!("Failed to migrate legacy default file manager integration: {error}");
+    }
+    if !app_dirs::is_isolated() {
+        dialog_picker::init(app.handle());
     }
     startup_storage_bootstrap::start_preload(
         app.handle().clone(),

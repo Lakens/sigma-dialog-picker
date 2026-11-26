@@ -328,6 +328,10 @@ const navigationPanelPath = computed(() => {
   return tab?.type === 'directory' ? tab.path : '';
 });
 
+watch(navigationPanelPath, (path) => {
+  navigatorSelectionStore.setActivePanePath(path);
+}, { immediate: true });
+
 const trackNavigatorRelativeTime = computed(() => !globalSearchStore.isOpen);
 
 const currentActivePath = computed(() => {

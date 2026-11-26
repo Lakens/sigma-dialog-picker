@@ -1,8 +1,9 @@
 {
   "$schema": "../node_modules/@tauri-apps/cli/config.schema.json",
-  "productName": "Sigma File Manager",
+  "productName": "Sigma Dialog Picker",
+  "mainBinaryName": "sigma-dialog-picker",
   "version": "../package.json",
-  "identifier": "com.sigma-file-manager.app",
+  "identifier": "com.sigma-file-manager.dialog-picker",
   "build": {
     "frontendDist": "../dist",
     "devUrl": "http://127.0.0.1:1420",
@@ -13,7 +14,7 @@
     "windows": [
       {
         "label": "main",
-        "title": "Sigma File Manager",
+        "title": "Sigma Dialog Picker",
         "width": 1280,
         "height": 720,
         "minWidth": 500,

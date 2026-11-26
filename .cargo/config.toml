@@ -1,0 +1,7 @@
+# Rust build output goes outside OneDrive (it is several GB of small files).
+[build]
+target-dir = "C:/Users/dlakens/.cargo-targets/sigma-dialog-picker"
+
+[env]
+# Sigma's build step compiles the default-file-manager launcher separately; keep that outside OneDrive too.
+SFM_LAUNCHER_TARGET_DIR = "C:/Users/dlakens/.cargo-targets/sigma-dialog-picker/default-file-manager-launcher"

@@ -59,7 +59,14 @@ fn default_file_manager_unavailable_reason_for_installation(
 }
 
 #[cfg(windows)]
+const DIALOG_PICKER_UNAVAILABLE_ERROR: &str =
+    "Setting the default file manager is turned off in Sigma Dialog Picker, so it never changes the registry entries owned by the regular Sigma File Manager.";
+
+#[cfg(windows)]
 fn default_file_manager_unavailable_reason() -> Option<&'static str> {
+    if crate::dialog_picker::IS_DIALOG_PICKER_BUILD {
+        return Some(DIALOG_PICKER_UNAVAILABLE_ERROR);
+    }
     default_file_manager_unavailable_reason_for_installation(
         windows_installation::is_windows_store_installation(),
         crate::app_dirs::is_portable(),

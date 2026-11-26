@@ -37,7 +37,9 @@ pub enum AppDirectoriesOverride {
 #[derive(Debug, Default, PartialEq, Eq, Clone)]
 pub struct AppDirectoryOverrides;
 
-const INSTALLED_IDENTIFIER: &str = "com.sigma-file-manager.app";
+// Dialog picker copy: its own identifier, so it has its own settings folder and
+// single-instance lock and runs next to the regular Sigma File Manager.
+const INSTALLED_IDENTIFIER: &str = "com.sigma-file-manager.dialog-picker";
 const PORTABLE_IDENTIFIER_PREFIX: &str = "com.sigma-file-manager.portable";
 #[cfg(target_os = "linux")]
 const APPIMAGE_PORTABLE_DATA_DIR_NAME: &str = "sigma-file-manager-data";

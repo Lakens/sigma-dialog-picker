@@ -8,13 +8,21 @@ import type { DirEntry } from '@/types/dir-entry';
 
 export const useNavigatorSelectionStore = defineStore('navigator-selection', () => {
   const selectedDirEntries = ref<DirEntry[]>([]);
+  // Folder shown in the active pane (Sigma Dialog Picker saves into it).
+  const activePanePath = ref('');
 
   function setSelectedDirEntries(entries: DirEntry[]) {
     selectedDirEntries.value = entries;
   }
 
+  function setActivePanePath(path: string) {
+    activePanePath.value = path;
+  }
+
   return {
     selectedDirEntries,
     setSelectedDirEntries,
+    activePanePath,
+    setActivePanePath,
   };
 });

@@ -51,6 +51,7 @@ import {
   DIR_WATCHER_DEBOUNCE_MS,
   type DirChangePayload,
 } from '@/modules/navigator/constants/dir-watcher';
+import { useDialogPickerStore } from '@/modules/dialog-picker/stores/dialog-picker';
 
 const DIRECTORY_DWELL_TIME_MS = 3000;
 
@@ -809,6 +810,12 @@ export function useFileBrowserNavigation(
 
     if (!navigableItemTarget.opensAsFile) {
       await navigateToPath(navigableItemTarget.targetPath);
+      return;
+    }
+
+    // While Sigma Dialog Picker is choosing for another program, opening a
+    // file chooses it instead of opening it in its default program.
+    if (useDialogPickerStore().chooseOpenedFile(navigableItemTarget.targetPath)) {
       return;
     }
 
